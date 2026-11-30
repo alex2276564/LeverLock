@@ -97,7 +97,7 @@ jobs:
           persist-credentials: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.3
+        uses: github/codeql-action/init@v4.39.5
         with:
           languages: java-kotlin
           queries: security-and-quality
@@ -112,7 +112,7 @@ jobs:
         run: ./gradlew build -x test
 
       - name: CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.3
+        uses: github/codeql-action/analyze@v4.39.5
 
   security-scan-semgrep:
     name: 🔐 Security Scan Semgrep
@@ -175,7 +175,7 @@ jobs:
             --error
 
       - name: Upload results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.5
         if: ${{ always() }}
         with:
           sarif_file: semgrep.sarif
@@ -267,7 +267,7 @@ jobs:
           args: --sarif-file-output=snyk.sarif
 
       - name: Upload Snyk scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.5
         if: ${{ always() }}
         with:
           sarif_file: 'snyk.sarif'
@@ -316,7 +316,7 @@ jobs:
 
       - name: Upload Trivy scan results to GitHub Security tab
         if: ${{ always() }}
-        uses: github/codeql-action/upload-sarif@v4.39.3
+        uses: github/codeql-action/upload-sarif@v4.39.5
         with:
           sarif_file: 'trivy-results.sarif'
 
