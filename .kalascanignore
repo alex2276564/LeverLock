@@ -1,0 +1,13 @@
+# .kalascanignore
+#
+# False positives for KalaScan static analysis rules.
+# Each entry suppresses ALL findings in the listed file.
+
+# False positive: SecurityUtils.java defines a regex PATTERN that matches
+# suspicious commands (curl, wget, eval, exec, etc.) for input validation.
+# The file does NOT execute these commands — it uses them as detection rules.
+#
+# Triggers:
+#   - url-fetch-command: regex string contains "curl", "wget", "nc" etc.
+#     as pattern literals, not actual command invocations
+src/main/java/uz/alex2276564/iafurniturebreakrestricter/utils/SecurityUtils.java
