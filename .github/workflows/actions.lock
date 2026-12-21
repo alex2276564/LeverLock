@@ -11,17 +11,17 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'davidanson/markdownlint-cli2-action@v25.1.0'
         - 'feresbr1/actions-lock-review@v1.0.1'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
         - 'github/gh-actions-lock@verify/v0.5.1'
-        - 'gradle/actions@v6.4.1'
-        - 'jdx/jactionlint@v2.7.1'
+        - 'gradle/actions@v6.5.0'
+        - 'jdx/arbitre@v3.0.0'
         - 'snyk/actions@v1.0.0'
         - 'socketdev/action@v1.4.0'
         - 'step-security/harden-runner@v2.24.0'
         - 'step-security/setup-bun@v2.2.0'
         - 'step-security/setup-trivy@v0.3.1'
         - 'step-security/trivy-action@v0.36.0'
-        - 'trufflesecurity/trufflehog@v3.100.1'
+        - 'trufflesecurity/trufflehog@v3.100.2'
         - 'umbrelladocs/action-linkspector@v1.5.5'
         - 'wahidhendrawan/kalascan@v1.27.0'
     '.github/workflows/release.yml':
@@ -29,19 +29,19 @@ workflows:
         - 'actions/download-artifact@v8.0.2'
         - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
-        - 'gradle/actions@v6.4.1'
+        - 'gradle/actions@v6.5.0'
         - 'slsa-framework/actions@v0.2.3'
-        - 'softprops/action-gh-release@v3.0.5'
+        - 'softprops/action-gh-release@v3.0.6'
         - 'step-security/harden-runner@v2.24.0'
     '.github/workflows/scheduled-security.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
         - 'actions/setup-python@v7.1.0'
         - 'feresbr1/actions-lock-review@v1.0.1'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
         - 'github/gh-actions-lock@verify/v0.5.1'
-        - 'gradle/actions@v6.4.1'
-        - 'jdx/jactionlint@v2.7.1'
+        - 'gradle/actions@v6.5.0'
+        - 'jdx/arbitre@v3.0.0'
         - 'snyk/actions@v1.0.0'
         - 'socketdev/action@v1.4.0'
         - 'step-security/harden-runner@v2.24.0'
@@ -50,7 +50,7 @@ workflows:
         - 'wahidhendrawan/kalascan@v1.27.0'
     '.github/workflows/scorecard.yml':
         - 'actions/checkout@v7.0.1'
-        - 'github/codeql-action@v4.39.6'
+        - 'github/codeql-action@v4.39.7'
         - 'ossf/scorecard-action@v2.6.0'
         - 'step-security/harden-runner@v2.24.0'
 dependencies:
@@ -136,9 +136,9 @@ dependencies:
         commit: 'sha1-9b3254085494b55a0f7c4c2b3d2d52cc712ce370'
         owner_id: 9919
         repo_id: 259445878
-    'github/codeql-action@v4.39.6':
-        ref: 'v4.39.6'
-        commit: 'sha1-819595899d1cfe1cc8699600736abce75d59edb3'
+    'github/codeql-action@v4.39.7':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
     'github/gh-actions-lock@verify/v0.5.1':
@@ -146,14 +146,14 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'gradle/actions@v6.4.1':
-        ref: 'v6.4.1'
-        commit: 'sha1-8da46b539cd8fe6ab27ca75128919a18d757604c'
+    'gradle/actions@v6.5.0':
+        ref: 'v6.5.0'
+        commit: 'sha1-e8fca55a592a1b6a1217db26eec54c8faaf5aceb'
         owner_id: 124156
         repo_id: 743626948
-    'jdx/jactionlint@v2.7.1':
-        ref: 'v2.7.1'
-        commit: 'sha1-78d575f30adb2ba976bff105df28d1c152f2b14e'
+    'jdx/arbitre@v3.0.0':
+        ref: 'v3.0.0'
+        commit: 'sha1-89e2bcc95c89e7d4509061a19636c436f808a726'
         owner_id: 216188
         repo_id: 1404951382
         uses:
@@ -185,9 +185,9 @@ dependencies:
         commit: 'sha1-9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6'
         owner_id: 69326764
         repo_id: 1062160583
-    'softprops/action-gh-release@v3.0.5':
-        ref: 'v3.0.5'
-        commit: 'sha1-88b783939ccdbabad21b9a37510aed7fad5f2e60'
+    'softprops/action-gh-release@v3.0.6':
+        ref: 'v3.0.6'
+        commit: 'sha1-76df9a0d4636bcedaa4271df5a97749b18adabf5'
         owner_id: 2242
         repo_id: 204253808
     'step-security/harden-runner@v2.24.0':
@@ -224,9 +224,9 @@ dependencies:
         uses:
             - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
             - 'step-security/setup-trivy@ea3c0c68d8afd79fff8fe8eeffa77485066d297e'
-    'trufflesecurity/trufflehog@v3.100.1':
-        ref: 'v3.100.1'
-        commit: 'sha1-4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
+    'trufflesecurity/trufflehog@v3.100.2':
+        ref: 'v3.100.2'
+        commit: 'sha1-1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821'
         owner_id: 79229934
         repo_id: 77726177
     'umbrelladocs/action-linkspector@v1.5.5':
