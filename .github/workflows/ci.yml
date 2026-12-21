@@ -135,7 +135,7 @@ jobs:
           persist-credentials: false
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.6
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: java-kotlin
           queries: security-and-quality
@@ -147,13 +147,13 @@ jobs:
           distribution: ${{ env.JAVA_DIST }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Build for CodeQL
         run: ./gradlew build -x test
 
       - name: CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.6
+        uses: github/codeql-action/analyze@v4.39.7
 
   security-scan-semgrep:
     name: 🔐 Security Scan Semgrep
@@ -221,7 +221,7 @@ jobs:
         if: ${{ always() &&
           (github.event_name == 'push' ||
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false)) }}
-        uses: github/codeql-action/upload-sarif@v4.39.6
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: semgrep.sarif
 
@@ -258,7 +258,7 @@ jobs:
           distribution: ${{ env.JAVA_DIST }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Run Snyk to check for vulnerabilities
         uses: snyk/actions/gradle-9-jdk17@v1.0.0
@@ -269,7 +269,7 @@ jobs:
           args: --sarif-file-output=snyk.sarif
 
       - name: Upload Snyk scan results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v4.39.6
+        uses: github/codeql-action/upload-sarif@v4.39.7
         if: ${{ always() }}
         with:
           sarif_file: 'snyk.sarif'
@@ -321,7 +321,7 @@ jobs:
         if: ${{ always() &&
           (github.event_name == 'push' ||
           (github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == false)) }}
-        uses: github/codeql-action/upload-sarif@v4.39.6
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: 'trivy-results.sarif'
 
@@ -334,7 +334,7 @@ jobs:
       actions: read
       security-events: write
 
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@v2.7.1
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@v2.8.0
     with:
       fail-on-vuln: true
       scan-args: |-
@@ -351,7 +351,7 @@ jobs:
       actions: read
       security-events: write
 
-    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.7.1
+    uses: google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@v2.8.0
     with:
       fail-on-vuln: true
       scan-args: |-
@@ -380,7 +380,7 @@ jobs:
           persist-credentials: false
 
       - name: Run jactionlint (pedantic + online + strict exit)
-        uses: jdx/jactionlint@v2.7.1
+        uses: jdx/arbitre@v3.0.0
         with:
           profile: pedantic
           online: strict
@@ -500,14 +500,14 @@ jobs:
 
       - name: TruffleHog Secrets Scan (full)
         if: ${{ github.event_name != 'pull_request' }}
-        uses: trufflesecurity/trufflehog@v3.100.1
+        uses: trufflesecurity/trufflehog@v3.100.2
         with:
           path: ./
           extra_args: --results=verified,unknown
 
       - name: TruffleHog Secrets Scan (diff)
         if: ${{ github.event_name == 'pull_request' }}
-        uses: trufflesecurity/trufflehog@v3.100.1
+        uses: trufflesecurity/trufflehog@v3.100.2
         with:
           path: ./
           base: ${{ github.event.pull_request.base.sha }}
@@ -556,7 +556,7 @@ jobs:
           distribution: ${{ env.JAVA_DIST }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Build with Gradle
         run: ./gradlew build -x test
@@ -610,7 +610,7 @@ jobs:
           distribution: ${{ env.JAVA_DIST }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
 
       - name: Build with Gradle
         run: ./gradlew build -x test
